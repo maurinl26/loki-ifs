@@ -8,14 +8,18 @@ requires = [
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "loki"
+name = "loki-ifs"
+version = "0.3.7"
 authors = [
   {name = "ECMWF", email = "user_support_section@ecmwf.int"},
 ]
-description = "Experimental Fortran IR to facilitate source-to-source transformations"
+maintainers = [
+  {name = "Loïc Maurin", email = "maurin.loic.ac@gmail.com"},
+]
+description = "Unofficial PyPI distribution of ECMWF Loki (experimental Fortran IR for source-to-source transformations). Synced with ecmwf-ifs/loki 0.3.7."
 requires-python = ">=3.8"
 license = {text = "Apache-2.0"}
-dynamic = ["version", "readme"]
+dynamic = ["readme"]
 dependencies = [
   "numpy >= 2.0",  # essential for tests, loop transformations and other dependencies
   "pymbolic==2022.2",  # essential for expression tree
@@ -32,8 +36,13 @@ dependencies = [
   "coloredlogs",  # optional for loki-build utility
   "junit_xml",  # optional for JunitXML output in loki-lint
   "codetiming",  # essential for scheduler and sourcefile timings
-  "pydantic>=2.0,<2.10.0",  # type checking for IR nodes
+  "pydantic>=2.0",  # type checking for IR nodes (upstream pinned <2.10, lifted here for compat with modern stacks)
 ]
+
+[project.urls]
+Homepage = "https://github.com/maurinl26/loki-ifs"
+Upstream = "https://github.com/ecmwf-ifs/loki"
+Issues   = "https://github.com/maurinl26/loki-ifs/issues"
 
 [project.optional-dependencies]
 tests = [
@@ -90,5 +99,3 @@ exclude = [
 ]
 namespaces = false
 
-# Enable SCM versioning
-[tool.setuptools_scm]
